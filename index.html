@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teddy Day 🧸</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  background: linear-gradient(135deg, #f7c6d0, #f1a7b8);
+  font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #6b2d3a;
+  text-align: center;
+}
+
+.container {
+  max-width: 360px;
+  padding: 26px;
+}
+
+h1 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.teddy {
+  font-size: 80px;
+  margin: 20px 0;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.teddy:active {
+  transform: scale(0.95);
+}
+
+.message {
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 120px;
+}
+
+.tap {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 10px;
+}
+
+#replayBtn {
+  margin-top: 18px;
+  padding: 12px 22px;
+  border-radius: 25px;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  background: #fff;
+  color: #6b2d3a;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Pranu 🧸</h1>
+
+  <div class="teddy" id="teddy">🧸</div>
+
+  <div class="message" id="message">
+    Is it Teddy Day?<br>
+    Because all I want is to cuddle up with you, my living teddy bear 🤍
+  </div>
+
+  <div class="tap" id="tapText">(tap the teddy)</div>
+</div>
+
+<script>
+const messages = [
+  // normal messages
+  "Loving you feels like,<br>hugging a teddy that…<br>never lets go 🧸",
+
+  "Are you secretly a teddy?<br>Because you make me act like a kid in love 😌",
+
+  // YOUR SPECIAL MESSAGE (IMMEDIATELY AFTER TAP)
+  "<strong>Who said teddies aren’t real?<br><br>I mean just look at you!!<br>You are the most adorable teddy, my love! 🧸🤍</strong>",
+
+  "Tum saath nahi ho,<br>par tumhari presence hamesha rehti hai 🤍",
+
+  // FINAL CLOSING MESSAGE
+  "<strong>Happy Teddy Day, my love 🧸🤍</strong>"
+];
+
+let index = 0;
+const msg = document.getElementById("message");
+const teddy = document.getElementById("teddy");
+const tapText = document.getElementById("tapText");
+
+teddy.onclick = () => {
+  if (index < messages.length) {
+    msg.innerHTML = messages[index];
+    index++;
+
+    if (index === messages.length) {
+      tapText.innerHTML = "";
+      showReplay();
+    }
+  }
+};
+
+function showReplay() {
+  const replay = document.createElement("button");
+  replay.id = "replayBtn";
+  replay.innerText = "Replay 🧸";
+  replay.onclick = resetAll;
+
+  document.querySelector(".container").appendChild(replay);
+}
+
+function resetAll() {
+  index = 0;
+  msg.innerHTML =
+    "Is it Teddy Day?<br>Because all I want is to cuddle up with you, my living teddy bear 🤍";
+  tapText.innerHTML = "(tap the teddy)";
+
+  const replayBtn = document.getElementById("replayBtn");
+  if (replayBtn) replayBtn.remove();
+}
+</script>
+
+</body>
+</html>
